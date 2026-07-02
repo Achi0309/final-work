@@ -1,0 +1,332 @@
+/* ==========================================================================
+   全域基礎設定
+   ========================================================================== */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+:root {
+    --accent-orange: #FF4A1C; /* 亮橘色 */
+    --main-black: #1A1A1A;
+    --main-bg: #FFFFFF;
+    --gray-bg: #F9F9F9;
+    --border-color: #EEEEEE;
+}
+
+html {
+    scroll-behavior: smooth; 
+}
+
+body { 
+    font-family: 'Noto Sans TC', sans-serif; 
+    color: var(--main-black); 
+    background-color: var(--main-bg); 
+    line-height: 1.6; 
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .logo, .hero-years, .m-title, .m-grid h2 { 
+    font-family: 'Syne', sans-serif; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+}
+
+.btn { 
+    display: inline-block; 
+    padding: 12px 28px; 
+    font-size: 13px; 
+    letter-spacing: 1px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    text-decoration: none;
+}
+.btn-dark { background: var(--main-black); color: #fff; }
+.btn-dark:hover { background: #444; }
+
+.container-full { 
+    width: 100%; 
+    max-width: 1200px; 
+    margin: 0 auto;     
+    padding-left: 5%;  
+    padding-right: 5%; 
+}
+
+/* ==========================================================================
+   導覽列設定
+   ========================================================================== */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 40px 5%; 
+    background: transparent; 
+    position: absolute; 
+    top: 0; left: 0; width: 100%; 
+    z-index: 999; 
+}
+.logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+.nav-links a { 
+    margin-left: 35px; 
+    font-size: 13px; 
+    letter-spacing: 1px; 
+    text-decoration: none; 
+    color: inherit; 
+    font-weight: bold;
+}
+.nav-links a:hover { color: var(--accent-orange); }
+
+/* ==========================================================================
+   Hero 主視覺區塊
+   ========================================================================== */
+.hero-merged { 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: flex-start; 
+    padding: 0 5% 60px 5%; 
+    position: relative; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.scroll-indicator { 
+    position: absolute; 
+    left: 1.5%; 
+    top: 50%; 
+    transform: translateY(-50%) rotate(-90deg); 
+    transform-origin: center;
+    font-size: 11px; 
+    letter-spacing: 2px; 
+    color: #999; 
+}
+
+.hero-title-group { 
+    text-align: left; 
+    margin-top: 25vh; 
+    width: 100%; 
+}
+
+.hero-years { 
+    font-size: clamp(32px, 4vw, 48px); 
+    letter-spacing: -1px;
+    margin-bottom: 5px; 
+}
+
+.hero-main-title { 
+    font-size: clamp(52px, 9vw, 112px); 
+    letter-spacing: -3px; 
+    margin-bottom: 20px; 
+    line-height: 0.85;
+    width: 100%;
+}
+
+.hero-subtitle { 
+    font-size: 15px; 
+    color: #555; 
+    margin-bottom: 30px; 
+}
+
+.hero-bottom-grid { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-end; 
+    width: 100%; 
+    margin-top: auto; 
+}
+
+.specialty-list { list-style: none; }
+.specialty-list li { font-size: 17px; margin-bottom: 12px; display: flex; align-items: center; }
+.asterisk { color: var(--accent-orange); font-size: 20px; margin-right: 14px; }
+
+.personal-signature { text-align: right; }
+.chinese-name { font-size: clamp(36px, 4.5vw, 52px); font-weight: 700; color: var(--accent-orange); line-height: 1; }
+.english-name { font-size: clamp(15px, 2vw, 21px); color: var(--accent-orange); text-transform: lowercase; letter-spacing: 2px; margin-top: 6px; }
+
+/* ==========================================================================
+   精選作品區塊 & 卡片設定
+   ========================================================================== */
+.works-section { padding: 120px 0; background: #fff; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.section-header h2 { font-size: 28px; letter-spacing: 1px; }
+.view-all { font-size: 13px; font-weight: bold; text-decoration: none; color: inherit; }
+.filter-tags { margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+.filter-tags span { margin-right: 30px; font-size: 13px; cursor: pointer; color: #999; }
+.filter-tags span.active, .filter-tags span:hover { color: var(--main-black); font-weight: bold; }
+
+.works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px 30px; }
+.work-card-link { text-decoration: none; color: inherit; display: block; width: 100%; cursor: pointer; }
+.work-card h3 { font-size: 16px; margin-top: 15px; color: var(--main-black); }
+.work-card p { font-size: 11px; color: #888; margin-top: 2px; }
+.work-img { width: 100%; height: 280px; display: flex; justify-content: center; align-items: center; border: 1px solid #eee; background: #fdfdfd; transition: 0.3s; color: #aaa; font-size: 13px; }
+.work-card-link:hover .work-img { transform: translateY(-5px); border-color: var(--accent-orange); }
+
+/* 作品查看按鈕 */
+.view-project-btn {
+    margin-top: 15px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--main-black);
+    color: var(--main-black);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 8px 0;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.work-card-link:hover .view-project-btn {
+    background-color: var(--accent-orange);
+    border-bottom-color: var(--accent-orange);
+    color: #FFFFFF;
+    padding: 10px 15px;
+}
+
+/* ==========================================================================
+   關於我區塊
+   ========================================================================== */
+.about-section { background: var(--main-black); color: #fff; padding: 120px 0; }
+.about-container { max-width: 850px; margin: 0 auto; padding: 0 5%; }
+.about-profile { display: flex; gap: 60px; align-items: center; }
+.profile-img { width: 240px; height: 300px; background-color: #333; flex-shrink: 0; }
+.about-text h3 { font-size: 26px; margin-bottom: 25px; color: #fff; }
+.about-text p { font-size: 15px; color: #ccc; line-height: 1.8; }
+
+/* ==========================================================================
+   聯絡我區塊 & 🌸 全新優化滿版極簡排版
+   ========================================================================== */
+.contact-section { padding: 120px 0; background: #fafafa; }
+.contact-center-box { max-width: 600px; margin: 0 auto; text-align: center; }
+.contact-center-box h2 { font-size: 36px; margin-bottom: 15px; letter-spacing: 1px; }
+.contact-desc { font-size: 14px; color: #666; margin-bottom: 45px; }
+
+.contact-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center; /* 讓卡片在中間對齊 */
+}
+.contact-link-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--main-black);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--main-black);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 100%;
+}
+.contact-link-item .icon { margin-right: 18px; font-size: 18px; transition: transform 0.3s ease; }
+
+/* ⚡ 聯絡方式 Hover 特效 */
+.contact-link-item:hover {
+    background-color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    border-left-color: var(--main-black);
+    color: #FFFFFF;
+    transform: translateY(-3px); /* 向上微浮，更符合置中版型的動態感 */
+    box-shadow: 0 10px 20px rgba(255, 74, 28, 0.15); /* 淡淡的橘色陰影 */
+}
+.contact-link-item:hover .icon { transform: scale(1.2); }
+
+.footer { background: var(--main-black); color: #fff; padding: 40px 5%; font-size: 13px; }
+
+/* ==========================================================================
+   彈出視窗（Modal）樣式
+   ========================================================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+.modal-content-box {
+    background: #ffffff;
+    width: 90%;
+    max-width: 900px;
+    max-height: 85vh;
+    padding: 50px 40px;
+    overflow-y: auto;
+    position: relative;
+    animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-close-btn {
+    position: absolute;
+    right: 30px; top: 20px;
+    font-size: 36px;
+    cursor: pointer;
+    color: var(--main-black);
+    transition: 0.2s;
+}
+.modal-close-btn:hover { color: var(--accent-orange); }
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.m-meta { display: flex; gap: 20px; font-size: 13px; font-weight: bold; margin-bottom: 10px; font-family: 'Syne', sans-serif; }
+.m-category { color: var(--accent-orange); }
+.m-title { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin-bottom: 8px; }
+.m-subtitle { font-size: 16px; color: #666; margin-bottom: 40px; }
+/* 🌸 全新設計：彈出視窗內的 3 張圖片排版區 */
+.m-images-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;                  /* 圖片之間的精緻間距 */
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+.m-img-box {
+    width: 100%;
+    border: 1px solid #eee;
+    overflow: hidden;
+    background: #fdfdfd;
+}
+
+.m-img-box img {
+    width: 100%;
+    height: auto;        /* 讓照片高度自動，不會壓扁妳的設計作品 */
+    display: block;
+    object-fit: contain; /* 確保完整呈現設計圖不被裁切 */
+}
+.m-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; border-top: 1px solid #eee; padding-top: 30px; }
+.m-highlight { font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+.m-body { font-size: 14px; color: #555; line-height: 1.8; text-align: justify; }
+
+/* ==========================================================================
+   📱 RWD 斷點
+   ========================================================================== */
+@media (max-width: 768px) {
+    .scroll-indicator { display: none; }
+    .navbar { position: relative; padding: 24px 5%; flex-direction: column; gap: 12px; text-align: center; }
+    .nav-links a { margin: 0 10px; font-size: 12px; }
+    .hero-title-group { margin-top: 6vh; }
+    .hero-bottom-grid { flex-direction: column; align-items: flex-start; gap: 30px; margin-top: 40px; }
+    .personal-signature { text-align: left; width: 100%; }
+    .works-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-profile { flex-direction: column; text-align: center; gap: 25px; }
+    
+    .m-grid { grid-template-columns: 1fr; gap: 20px; }
+    .modal-content-box { padding: 30px 20px; }
+    .m-hero-img { height: 220px; }
+}
+@media (max-width: 1250px) { .scroll-indicator { display: none; } }
